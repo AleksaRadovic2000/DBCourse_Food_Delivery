@@ -1,0 +1,30 @@
+name: food-course
+services:
+  dynamodb:
+    image: amazon/dynamodb-local@sha256:6ada631ec7aa5fc83446855eb17233e3dad184fec47477e8140c6c569cfe0c86
+    command: ["-jar", "DynamoDBLocal.jar", "-sharedDb", "-dbPath", "/home/dynamodblocal/data"]
+    # The named volume starts owned by root on some installations.
+    user: "0:0"
+    ports: ["127.0.0.1:18000:8000"]
+    volumes: ["dynamo_data:/home/dynamodblocal/data"]
+  dynamodb-admin:
+    image: aaronshaf/dynamodb-admin@sha256:ac41724cd99706256d405a14a5fb96f51f18c41a630c84fa3357f900cbd16d2e
+    depends_on: [dynamodb]
+    environment:
+      DYNAMO_ENDPOINT: "http://dynamodb:8000"
+      AWS_REGION: "eu-central-1"
+      AWS_ACCESS_KEY_ID: "local"
+      AWS_SECRET_ACCESS_KEY: "local"
+    ports: ["127.0.0.1:18001:8001"]
+  ydb:
+    image: ydbplatform/local-ydb@sha256:9e46fd45875551a75bcf34d0bb9ca0baa1d8763a4ccf2070af45f4467c4b7402
+    hostname: localhost
+    environment:
+      GRPC_PORT: "12136"
+      YDB_GRPC_ENABLE_TLS: "false"
+      YDB_LOCAL_SURVIVE_RESTART: "true"
+    ports: ["127.0.0.1:12136:12136", "127.0.0.1:18765:8765"]
+    volumes: ["ydb_data:/ydb_data"]
+volumes:
+  dynamo_data:
+  ydb_data:

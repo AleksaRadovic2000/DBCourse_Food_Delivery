@@ -1,0 +1,1667 @@
+{
+  "timestamp_utc": "2026-11-26T18:41:51.898671+00:00",
+  "python": "3.12.10",
+  "sdk": {
+    "boto3": "1.44.6",
+    "ydb": "3.35.0"
+  },
+  "run_timestamps_utc": {
+    "dynamo": "2026-11-26T18:41:51.898671+00:00",
+    "ydb": "2026-11-26T18:35:12.674434+00:00"
+  },
+  "products": {
+    "dynamo": {
+      "product": "dynamo",
+      "endpoint": "http://127.0.0.1:18000",
+      "seed": {
+        "restaurants": 20,
+        "menu": 400,
+        "customers": 100,
+        "couriers": 30,
+        "delivered_orders": 80
+      },
+      "checks": {
+        "C1": {
+          "threads": 30,
+          "commits": 1,
+          "idempotent_responses": 29,
+          "refusals": 0,
+          "retries": 12
+        },
+        "C2": {
+          "partial_rows": 0,
+          "rollback_after_write_attempt": true,
+          "rejected": [
+            "menu_item_unavailable",
+            "order_id_reused",
+            "invalid_transition",
+            "stale_version",
+            "courier_required"
+          ],
+          "old_price": 500,
+          "new_price": 900
+        },
+        "C3": {
+          "winner": "k21",
+          "winners": 1,
+          "refusals": 29,
+          "retries": 29
+        },
+        "C4": {
+          "delivered_checked": 82,
+          "open_checked": 1,
+          "active_after_delivery": 0
+        },
+        "C5": {
+          "samples": 20,
+          "customer_first_misses": 0,
+          "kitchen_first_misses": 0,
+          "courier_first_misses": 0,
+          "max_customer_and_kitchen_observation_ms": 17.7,
+          "paginated_rows": 20
+        },
+        "C6": {
+          "winners": 1,
+          "refusals": 29,
+          "lines": 1,
+          "events": 1
+        },
+        "F1": {
+          "order_id": "timeout",
+          "business_effects": 1,
+          "lines": 2,
+          "initial_events": 1
+        },
+        "F2": {
+          "attempts": 3,
+          "retries": 2,
+          "error": "Throttling"
+        },
+        "F3": {
+          "confirmed_found": 106,
+          "seconds": 2.97,
+          "client_reused": true
+        }
+      },
+      "query_evidence": {
+        "production_paths": [
+          [
+            "query",
+            "GSI2",
+            20,
+            20,
+            {
+              "TableName": "FoodCourseTest86f6d8200d",
+              "CapacityUnits": 0.5,
+              "Table": {
+                "CapacityUnits": 0.0
+              },
+              "GlobalSecondaryIndexes": {
+                "GSI2": {
+                  "CapacityUnits": 0.5
+                }
+              }
+            }
+          ],
+          [
+            "query",
+            "GSI1",
+            20,
+            20,
+            {
+              "TableName": "FoodCourseTest86f6d8200d",
+              "CapacityUnits": 0.5,
+              "Table": {
+                "CapacityUnits": 0.0
+              },
+              "GlobalSecondaryIndexes": {
+                "GSI1": {
+                  "CapacityUnits": 0.5
+                }
+              }
+            }
+          ],
+          [
+            "details",
+            7,
+            [
+              {
+                "TableName": "FoodCourseTest86f6d8200d",
+                "CapacityUnits": 14.0
+              }
+            ]
+          ]
+        ],
+        "kitchen_scan_baseline": {
+          "returned": 23,
+          "evaluated": 1243,
+          "capacity": 33.0
+        }
+      },
+      "write_sample": [
+        {
+          "TableName": "FoodCourseTest86f6d8200d",
+          "CapacityUnits": 8.0,
+          "Table": {
+            "CapacityUnits": 4.0
+          },
+          "GlobalSecondaryIndexes": {
+            "GSI2": {
+              "CapacityUnits": 2.0
+            },
+            "GSI1": {
+              "CapacityUnits": 2.0
+            }
+          }
+        }
+      ],
+      "ramp": [
+        {
+          "profile": "uniform",
+          "rate": 40,
+          "hold_seconds": 12,
+          "offered": 480,
+          "elapsed_seconds": 12,
+          "throughput": 40.0,
+          "p50_ms": 8.56,
+          "p95_ms": 44.36,
+          "p99_ms": 58.34,
+          "kitchen_p95_ms": 15.15,
+          "placement_p99_ms": 64.2,
+          "error_pct": 0.0,
+          "retries": 0,
+          "counts": {
+            "ok": 336,
+            "other": 141,
+            "r00": 3
+          },
+          "signals": {},
+          "kitchen_r00_pct": 2.08
+        },
+        {
+          "profile": "uniform",
+          "rate": 80,
+          "hold_seconds": 12,
+          "offered": 960,
+          "elapsed_seconds": 12.0,
+          "throughput": 79.98,
+          "p50_ms": 10.71,
+          "p95_ms": 46.06,
+          "p99_ms": 62.42,
+          "kitchen_p95_ms": 22.23,
+          "placement_p99_ms": 96.54,
+          "error_pct": 0.0,
+          "retries": 0,
+          "counts": {
+            "other": 273,
+            "ok": 672,
+            "r00": 15
+          },
+          "signals": {},
+          "kitchen_r00_pct": 5.21
+        },
+        {
+          "profile": "uniform",
+          "rate": 160,
+          "hold_seconds": 12,
+          "offered": 1920,
+          "elapsed_seconds": 12.03,
+          "throughput": 156.91,
+          "p50_ms": 24.98,
+          "p95_ms": 111.71,
+          "p99_ms": 214.52,
+          "kitchen_p95_ms": 54.27,
+          "placement_p99_ms": 359.56,
+          "error_pct": 0.0,
+          "retries": 0,
+          "counts": {
+            "other": 553,
+            "ok": 1311,
+            "r00": 23,
+            "no_eligible_order": 33
+          },
+          "signals": {},
+          "kitchen_r00_pct": 3.99
+        },
+        {
+          "profile": "uniform",
+          "rate": 320,
+          "hold_seconds": 12,
+          "offered": 3840,
+          "elapsed_seconds": 12.58,
+          "throughput": 235.02,
+          "p50_ms": 480.34,
+          "p95_ms": 774.33,
+          "p99_ms": 882.07,
+          "kitchen_p95_ms": 526.08,
+          "placement_p99_ms": 962.08,
+          "error_pct": 21.771,
+          "retries": 0,
+          "counts": {
+            "ok": 2056,
+            "other": 857,
+            "r00": 44,
+            "no_eligible_order": 47,
+            "client_queue_full": 836
+          },
+          "signals": {},
+          "kitchen_r00_pct": 4.88
+        },
+        {
+          "profile": "skewed",
+          "rate": 40,
+          "hold_seconds": 12,
+          "offered": 480,
+          "elapsed_seconds": 12,
+          "throughput": 40.0,
+          "p50_ms": 6.71,
+          "p95_ms": 26.01,
+          "p99_ms": 41.31,
+          "kitchen_p95_ms": 9.84,
+          "placement_p99_ms": 85.19,
+          "error_pct": 0.0,
+          "retries": 0,
+          "counts": {
+            "ok": 336,
+            "r00": 104,
+            "other": 40
+          },
+          "signals": {},
+          "kitchen_r00_pct": 72.22
+        },
+        {
+          "profile": "skewed",
+          "rate": 80,
+          "hold_seconds": 12,
+          "offered": 960,
+          "elapsed_seconds": 12,
+          "throughput": 80.0,
+          "p50_ms": 7.13,
+          "p95_ms": 27.36,
+          "p99_ms": 42.74,
+          "kitchen_p95_ms": 12.49,
+          "placement_p99_ms": 52.88,
+          "error_pct": 0.0,
+          "retries": 0,
+          "counts": {
+            "r00": 211,
+            "ok": 672,
+            "other": 77
+          },
+          "signals": {},
+          "kitchen_r00_pct": 73.26
+        },
+        {
+          "profile": "skewed",
+          "rate": 160,
+          "hold_seconds": 12,
+          "offered": 1920,
+          "elapsed_seconds": 12.03,
+          "throughput": 156.88,
+          "p50_ms": 14.41,
+          "p95_ms": 59.67,
+          "p99_ms": 90.18,
+          "kitchen_p95_ms": 29.38,
+          "placement_p99_ms": 127.5,
+          "error_pct": 0.0,
+          "retries": 0,
+          "counts": {
+            "other": 168,
+            "r00": 408,
+            "ok": 1311,
+            "no_eligible_order": 33
+          },
+          "signals": {},
+          "kitchen_r00_pct": 70.83
+        },
+        {
+          "profile": "skewed",
+          "rate": 320,
+          "hold_seconds": 12,
+          "offered": 3840,
+          "elapsed_seconds": 12.51,
+          "throughput": 258.02,
+          "p50_ms": 425.82,
+          "p95_ms": 700.96,
+          "p99_ms": 775.8,
+          "kitchen_p95_ms": 470.58,
+          "placement_p99_ms": 837.41,
+          "error_pct": 13.802,
+          "retries": 0,
+          "counts": {
+            "ok": 2239,
+            "other": 284,
+            "r00": 706,
+            "no_eligible_order": 81,
+            "client_queue_full": 530
+          },
+          "signals": {},
+          "kitchen_r00_pct": 71.31
+        }
+      ]
+    },
+    "ydb": {
+      "product": "ydb",
+      "seed": {
+        "restaurants": 20,
+        "menu": 400,
+        "customers": 100,
+        "couriers": 30,
+        "delivered_orders": 80
+      },
+      "checks": {
+        "C1": {
+          "threads": 30,
+          "commits": 1,
+          "idempotent_responses": 29,
+          "refusals": 0,
+          "retries": 11
+        },
+        "C2": {
+          "partial_rows": 0,
+          "rollback_after_write_attempt": true,
+          "rejected": [
+            "menu_item_unavailable",
+            "order_id_reused",
+            "invalid_transition",
+            "stale_version",
+            "courier_required"
+          ],
+          "old_price": 500,
+          "new_price": 900
+        },
+        "C3": {
+          "winner": "k29",
+          "winners": 1,
+          "refusals": 29,
+          "retries": 21
+        },
+        "C4": {
+          "delivered_checked": 82,
+          "open_checked": 1,
+          "active_after_delivery": 0
+        },
+        "C5": {
+          "samples": 20,
+          "customer_first_misses": 0,
+          "kitchen_first_misses": 0,
+          "courier_first_misses": 0,
+          "max_customer_and_kitchen_observation_ms": 20.4,
+          "paginated_rows": 20
+        },
+        "C6": {
+          "winners": 1,
+          "refusals": 29,
+          "lines": 1,
+          "events": 1
+        },
+        "F1": {
+          "order_id": "timeout",
+          "business_effects": 1,
+          "lines": 2,
+          "initial_events": 1
+        },
+        "F2": {
+          "attempts": 3,
+          "retries": 2,
+          "error": "Aborted"
+        },
+        "F3": {
+          "confirmed_found": 106,
+          "seconds": 4.71,
+          "client_reused": true
+        }
+      },
+      "query_evidence": {
+        "customer": {
+          "Plan": {
+            "Plans": [
+              {
+                "PlanNodeId": 5,
+                "Plans": [
+                  {
+                    "PlanNodeId": 4,
+                    "Plans": [
+                      {
+                        "PlanNodeId": 3,
+                        "Plans": [
+                          {
+                            "PlanNodeId": 2,
+                            "Plans": [
+                              {
+                                "Tables": [
+                                  "FoodCourseTest04e75a808a_orders/idx_customer/indexImplTable"
+                                ],
+                                "PlanNodeId": 1,
+                                "Operators": [
+                                  {
+                                    "Scan": "Sequential",
+                                    "ReadRange": [
+                                      "customer_id ($owner)",
+                                      "created_at (-∞, +∞)",
+                                      "order_id (-∞, +∞)"
+                                    ],
+                                    "E-Size": "0",
+                                    "Reverse": true,
+                                    "ReadLimit": "$limit",
+                                    "Name": "TableRangeScan",
+                                    "Inputs": [],
+                                    "Path": "/local/FoodCourseTest04e75a808a_orders/idx_customer/indexImplTable",
+                                    "E-Rows": "1",
+                                    "Table": "FoodCourseTest04e75a808a_orders/idx_customer/indexImplTable",
+                                    "ReadColumns": [
+                                      "created_at",
+                                      "order_id",
+                                      "order_status",
+                                      "restaurant_id",
+                                      "total"
+                                    ],
+                                    "E-Cost": "0"
+                                  }
+                                ],
+                                "Node Type": "TableRangeScan"
+                              }
+                            ],
+                            "Operators": [
+                              {
+                                "Inputs": [
+                                  {
+                                    "ExternalPlanNodeId": 1
+                                  }
+                                ],
+                                "Name": "Limit",
+                                "Limit": "$limit"
+                              }
+                            ],
+                            "Node Type": "Limit"
+                          }
+                        ],
+                        "Node Type": "Merge",
+                        "SortColumns": [
+                          "created_at (Desc)",
+                          "order_id (Desc)"
+                        ],
+                        "PlanNodeType": "Connection"
+                      }
+                    ],
+                    "Operators": [
+                      {
+                        "Inputs": [
+                          {
+                            "ExternalPlanNodeId": 3
+                          }
+                        ],
+                        "Name": "Limit",
+                        "Limit": "$limit"
+                      }
+                    ],
+                    "Node Type": "Limit"
+                  }
+                ],
+                "Node Type": "ResultSet",
+                "PlanNodeType": "ResultSet"
+              }
+            ],
+            "Node Type": "Query",
+            "PlanNodeType": "Query"
+          },
+          "meta": {
+            "version": "0.2",
+            "type": "query"
+          },
+          "tables": [
+            {
+              "name": "/local/FoodCourseTest04e75a808a_orders/idx_customer/indexImplTable",
+              "reads": [
+                {
+                  "lookup_by": [
+                    "customer_id ($owner)"
+                  ],
+                  "reverse": true,
+                  "columns": [
+                    "created_at",
+                    "order_id",
+                    "order_status",
+                    "restaurant_id",
+                    "total"
+                  ],
+                  "scan_by": [
+                    "created_at (-∞, +∞)",
+                    "order_id (-∞, +∞)"
+                  ],
+                  "limit": "$limit",
+                  "type": "Scan"
+                }
+              ]
+            }
+          ],
+          "SimplifiedPlan": {
+            "PlanNodeId": 0,
+            "Plans": [
+              {
+                "PlanNodeId": 1,
+                "Plans": [
+                  {
+                    "PlanNodeId": 2,
+                    "Plans": [
+                      {
+                        "PlanNodeId": 4,
+                        "Plans": [
+                          {
+                            "PlanNodeId": 5,
+                            "Operators": [
+                              {
+                                "ReadRange": [
+                                  "customer_id ($owner)",
+                                  "created_at (-∞, +∞)",
+                                  "order_id (-∞, +∞)"
+                                ],
+                                "E-Size": "0",
+                                "Reverse": true,
+                                "ReadLimit": "$limit",
+                                "Name": "TableRangeScan",
+                                "E-Rows": "1",
+                                "Table": "indexImplTable",
+                                "ReadColumns": [
+                                  "created_at",
+                                  "order_id",
+                                  "order_status",
+                                  "restaurant_id",
+                                  "total"
+                                ],
+                                "E-Cost": "0"
+                              }
+                            ],
+                            "Node Type": "TableRangeScan"
+                          }
+                        ],
+                        "Operators": [
+                          {
+                            "Name": "Limit",
+                            "Limit": "$limit"
+                          }
+                        ],
+                        "Node Type": "Limit"
+                      }
+                    ],
+                    "Operators": [
+                      {
+                        "Name": "Limit",
+                        "Limit": "$limit"
+                      }
+                    ],
+                    "Node Type": "Limit"
+                  }
+                ],
+                "Node Type": "ResultSet",
+                "PlanNodeType": "ResultSet"
+              }
+            ],
+            "Node Type": "Query",
+            "OptimizerStats": {
+              "EquiJoinsCount": 0,
+              "JoinsCount": 0
+            },
+            "PlanNodeType": "Query"
+          }
+        },
+        "kitchen": {
+          "Plan": {
+            "Plans": [
+              {
+                "PlanNodeId": 5,
+                "Plans": [
+                  {
+                    "PlanNodeId": 4,
+                    "Plans": [
+                      {
+                        "PlanNodeId": 3,
+                        "Plans": [
+                          {
+                            "PlanNodeId": 2,
+                            "Plans": [
+                              {
+                                "Tables": [
+                                  "FoodCourseTest04e75a808a_kitchen"
+                                ],
+                                "PlanNodeId": 1,
+                                "Operators": [
+                                  {
+                                    "Scan": "Sequential",
+                                    "ReadRange": [
+                                      "restaurant_id ($owner)",
+                                      "created_at (-∞, +∞)",
+                                      "order_id (-∞, +∞)"
+                                    ],
+                                    "E-Size": "0",
+                                    "Reverse": false,
+                                    "ReadLimit": "$limit",
+                                    "Name": "TableRangeScan",
+                                    "Inputs": [],
+                                    "Path": "/local/FoodCourseTest04e75a808a_kitchen",
+                                    "E-Rows": "1",
+                                    "Table": "FoodCourseTest04e75a808a_kitchen",
+                                    "ReadColumns": [
+                                      "created_at",
+                                      "order_id",
+                                      "order_status",
+                                      "total"
+                                    ],
+                                    "E-Cost": "0"
+                                  }
+                                ],
+                                "Node Type": "TableRangeScan"
+                              }
+                            ],
+                            "Operators": [
+                              {
+                                "Inputs": [
+                                  {
+                                    "ExternalPlanNodeId": 1
+                                  }
+                                ],
+                                "Name": "Limit",
+                                "Limit": "$limit"
+                              }
+                            ],
+                            "Node Type": "Limit"
+                          }
+                        ],
+                        "Node Type": "Merge",
+                        "SortColumns": [
+                          "created_at (Asc)",
+                          "order_id (Asc)"
+                        ],
+                        "PlanNodeType": "Connection"
+                      }
+                    ],
+                    "Operators": [
+                      {
+                        "Inputs": [
+                          {
+                            "ExternalPlanNodeId": 3
+                          }
+                        ],
+                        "Name": "Limit",
+                        "Limit": "$limit"
+                      }
+                    ],
+                    "Node Type": "Limit"
+                  }
+                ],
+                "Node Type": "ResultSet",
+                "PlanNodeType": "ResultSet"
+              }
+            ],
+            "Node Type": "Query",
+            "PlanNodeType": "Query"
+          },
+          "meta": {
+            "version": "0.2",
+            "type": "query"
+          },
+          "tables": [
+            {
+              "name": "/local/FoodCourseTest04e75a808a_kitchen",
+              "reads": [
+                {
+                  "lookup_by": [
+                    "restaurant_id ($owner)"
+                  ],
+                  "columns": [
+                    "created_at",
+                    "order_id",
+                    "order_status",
+                    "total"
+                  ],
+                  "scan_by": [
+                    "created_at (-∞, +∞)",
+                    "order_id (-∞, +∞)"
+                  ],
+                  "limit": "$limit",
+                  "type": "Scan"
+                }
+              ]
+            }
+          ],
+          "SimplifiedPlan": {
+            "PlanNodeId": 0,
+            "Plans": [
+              {
+                "PlanNodeId": 1,
+                "Plans": [
+                  {
+                    "PlanNodeId": 2,
+                    "Plans": [
+                      {
+                        "PlanNodeId": 4,
+                        "Plans": [
+                          {
+                            "PlanNodeId": 5,
+                            "Operators": [
+                              {
+                                "ReadRange": [
+                                  "restaurant_id ($owner)",
+                                  "created_at (-∞, +∞)",
+                                  "order_id (-∞, +∞)"
+                                ],
+                                "E-Size": "0",
+                                "Reverse": false,
+                                "ReadLimit": "$limit",
+                                "Name": "TableRangeScan",
+                                "E-Rows": "1",
+                                "Table": "FoodCourseTest04e75a808a_kitchen",
+                                "ReadColumns": [
+                                  "created_at",
+                                  "order_id",
+                                  "order_status",
+                                  "total"
+                                ],
+                                "E-Cost": "0"
+                              }
+                            ],
+                            "Node Type": "TableRangeScan"
+                          }
+                        ],
+                        "Operators": [
+                          {
+                            "Name": "Limit",
+                            "Limit": "$limit"
+                          }
+                        ],
+                        "Node Type": "Limit"
+                      }
+                    ],
+                    "Operators": [
+                      {
+                        "Name": "Limit",
+                        "Limit": "$limit"
+                      }
+                    ],
+                    "Node Type": "Limit"
+                  }
+                ],
+                "Node Type": "ResultSet",
+                "PlanNodeType": "ResultSet"
+              }
+            ],
+            "Node Type": "Query",
+            "OptimizerStats": {
+              "EquiJoinsCount": 0,
+              "JoinsCount": 0
+            },
+            "PlanNodeType": "Query"
+          }
+        },
+        "history": {
+          "Plan": {
+            "Plans": [
+              {
+                "PlanNodeId": 5,
+                "Plans": [
+                  {
+                    "PlanNodeId": 4,
+                    "Plans": [
+                      {
+                        "PlanNodeId": 3,
+                        "Plans": [
+                          {
+                            "PlanNodeId": 2,
+                            "Plans": [
+                              {
+                                "Tables": [
+                                  "FoodCourseTest04e75a808a_history"
+                                ],
+                                "PlanNodeId": 1,
+                                "Operators": [
+                                  {
+                                    "Scan": "Parallel",
+                                    "ReadRange": [
+                                      "order_id ($id)",
+                                      "step (-∞, +∞)"
+                                    ],
+                                    "E-Size": "0",
+                                    "Reverse": false,
+                                    "Name": "TableRangeScan",
+                                    "Inputs": [],
+                                    "Path": "/local/FoodCourseTest04e75a808a_history",
+                                    "E-Rows": "1",
+                                    "Table": "FoodCourseTest04e75a808a_history",
+                                    "ReadColumns": [
+                                      "changed_at",
+                                      "order_id",
+                                      "order_status",
+                                      "step",
+                                      "version"
+                                    ],
+                                    "E-Cost": "0"
+                                  }
+                                ],
+                                "Node Type": "TableRangeScan"
+                              }
+                            ],
+                            "Node Type": "Stage"
+                          }
+                        ],
+                        "Node Type": "Merge",
+                        "SortColumns": [
+                          "step (Asc)"
+                        ],
+                        "PlanNodeType": "Connection"
+                      }
+                    ],
+                    "Node Type": "Stage"
+                  }
+                ],
+                "Node Type": "ResultSet",
+                "PlanNodeType": "ResultSet"
+              }
+            ],
+            "Node Type": "Query",
+            "PlanNodeType": "Query"
+          },
+          "meta": {
+            "version": "0.2",
+            "type": "query"
+          },
+          "tables": [
+            {
+              "name": "/local/FoodCourseTest04e75a808a_history",
+              "reads": [
+                {
+                  "lookup_by": [
+                    "order_id ($id)"
+                  ],
+                  "columns": [
+                    "changed_at",
+                    "order_id",
+                    "order_status",
+                    "step",
+                    "version"
+                  ],
+                  "scan_by": [
+                    "step (-∞, +∞)"
+                  ],
+                  "type": "Scan"
+                }
+              ]
+            }
+          ],
+          "SimplifiedPlan": {
+            "PlanNodeId": 0,
+            "Plans": [
+              {
+                "PlanNodeId": 1,
+                "Plans": [
+                  {
+                    "PlanNodeId": 5,
+                    "Operators": [
+                      {
+                        "ReadRange": [
+                          "order_id ($id)",
+                          "step (-∞, +∞)"
+                        ],
+                        "E-Size": "0",
+                        "Reverse": false,
+                        "Name": "TableRangeScan",
+                        "E-Rows": "1",
+                        "Table": "FoodCourseTest04e75a808a_history",
+                        "ReadColumns": [
+                          "changed_at",
+                          "order_id",
+                          "order_status",
+                          "step",
+                          "version"
+                        ],
+                        "E-Cost": "0"
+                      }
+                    ],
+                    "Node Type": "TableRangeScan"
+                  }
+                ],
+                "Node Type": "ResultSet",
+                "PlanNodeType": "ResultSet"
+              }
+            ],
+            "Node Type": "Query",
+            "OptimizerStats": {
+              "EquiJoinsCount": 0,
+              "JoinsCount": 0
+            },
+            "PlanNodeType": "Query"
+          }
+        },
+        "kitchen_scan_baseline": {
+          "Plan": {
+            "Plans": [
+              {
+                "PlanNodeId": 5,
+                "Plans": [
+                  {
+                    "PlanNodeId": 4,
+                    "Plans": [
+                      {
+                        "PlanNodeId": 3,
+                        "Plans": [
+                          {
+                            "PlanNodeId": 2,
+                            "Plans": [
+                              {
+                                "Tables": [
+                                  "FoodCourseTest04e75a808a_orders"
+                                ],
+                                "PlanNodeId": 1,
+                                "Operators": [
+                                  {
+                                    "Scan": "Parallel",
+                                    "E-Size": "0",
+                                    "Name": "TableFullScan",
+                                    "Inputs": [],
+                                    "Path": "/local/FoodCourseTest04e75a808a_orders",
+                                    "ReadRangesPointPrefixLen": "0",
+                                    "E-Rows": "0",
+                                    "Table": "FoodCourseTest04e75a808a_orders",
+                                    "ReadColumns": [
+                                      "order_id (-∞, +∞)",
+                                      "created_at",
+                                      "order_status",
+                                      "restaurant_id",
+                                      "total"
+                                    ],
+                                    "E-Cost": "0"
+                                  }
+                                ],
+                                "Node Type": "TableFullScan"
+                              }
+                            ],
+                            "Operators": [
+                              {
+                                "Inputs": [
+                                  {
+                                    "InternalOperatorId": 1
+                                  },
+                                  {
+                                    "InternalOperatorId": 1
+                                  },
+                                  {
+                                    "InternalOperatorId": 1
+                                  },
+                                  {
+                                    "InternalOperatorId": 1
+                                  }
+                                ],
+                                "Name": "TopSort",
+                                "Limit": "20",
+                                "TopSortBy": "[row.created_at,row.order_id]"
+                              },
+                              {
+                                "Inputs": [
+                                  {
+                                    "ExternalPlanNodeId": 1
+                                  }
+                                ],
+                                "E-Rows": "0",
+                                "Predicate": "item.restaurant_id == $r AND item.order_status != $closed",
+                                "Name": "Filter",
+                                "E-Size": "0",
+                                "E-Cost": "0"
+                              }
+                            ],
+                            "Node Type": "TopSort-Filter"
+                          }
+                        ],
+                        "Node Type": "Merge",
+                        "SortColumns": [
+                          "created_at (Asc)",
+                          "order_id (Asc)"
+                        ],
+                        "PlanNodeType": "Connection"
+                      }
+                    ],
+                    "Operators": [
+                      {
+                        "Inputs": [
+                          {
+                            "ExternalPlanNodeId": 3
+                          }
+                        ],
+                        "Name": "Limit",
+                        "Limit": "20"
+                      }
+                    ],
+                    "Node Type": "Limit"
+                  }
+                ],
+                "Node Type": "ResultSet",
+                "PlanNodeType": "ResultSet"
+              }
+            ],
+            "Node Type": "Query",
+            "PlanNodeType": "Query"
+          },
+          "meta": {
+            "version": "0.2",
+            "type": "query"
+          },
+          "tables": [
+            {
+              "name": "/local/FoodCourseTest04e75a808a_orders",
+              "reads": [
+                {
+                  "columns": [
+                    "created_at",
+                    "order_id",
+                    "order_status",
+                    "restaurant_id",
+                    "total"
+                  ],
+                  "scan_by": [
+                    "order_id (-∞, +∞)"
+                  ],
+                  "type": "FullScan"
+                }
+              ]
+            }
+          ],
+          "SimplifiedPlan": {
+            "PlanNodeId": 0,
+            "Plans": [
+              {
+                "PlanNodeId": 1,
+                "Plans": [
+                  {
+                    "PlanNodeId": 2,
+                    "Plans": [
+                      {
+                        "PlanNodeId": 4,
+                        "Plans": [
+                          {
+                            "PlanNodeId": 5,
+                            "Plans": [
+                              {
+                                "PlanNodeId": 6,
+                                "Operators": [
+                                  {
+                                    "E-Size": "0",
+                                    "Name": "TableFullScan",
+                                    "E-Rows": "0",
+                                    "Table": "FoodCourseTest04e75a808a_orders",
+                                    "ReadColumns": [
+                                      "order_id (-∞, +∞)",
+                                      "created_at",
+                                      "order_status",
+                                      "restaurant_id",
+                                      "total"
+                                    ],
+                                    "E-Cost": "0"
+                                  }
+                                ],
+                                "Node Type": "TableFullScan"
+                              }
+                            ],
+                            "Operators": [
+                              {
+                                "E-Rows": "0",
+                                "Predicate": "item.restaurant_id == $r AND item.order_status != $closed",
+                                "Name": "Filter",
+                                "E-Size": "0",
+                                "E-Cost": "0"
+                              }
+                            ],
+                            "Node Type": "Filter"
+                          }
+                        ],
+                        "Operators": [
+                          {
+                            "Name": "TopSort",
+                            "Limit": "20",
+                            "TopSortBy": "[row.created_at,row.order_id]"
+                          }
+                        ],
+                        "Node Type": "TopSort"
+                      }
+                    ],
+                    "Operators": [
+                      {
+                        "Name": "Limit",
+                        "Limit": "20"
+                      }
+                    ],
+                    "Node Type": "Limit"
+                  }
+                ],
+                "Node Type": "ResultSet",
+                "PlanNodeType": "ResultSet"
+              }
+            ],
+            "Node Type": "Query",
+            "OptimizerStats": {
+              "EquiJoinsCount": 0,
+              "JoinsCount": 0
+            },
+            "PlanNodeType": "Query"
+          }
+        }
+      },
+      "write_sample": null,
+      "ramp": [
+        {
+          "profile": "uniform",
+          "rate": 40,
+          "hold_seconds": 12,
+          "offered": 480,
+          "elapsed_seconds": 12,
+          "throughput": 40.0,
+          "p50_ms": 10.96,
+          "p95_ms": 57.01,
+          "p99_ms": 78.36,
+          "kitchen_p95_ms": 7.18,
+          "placement_p99_ms": 78.78,
+          "error_pct": 0.0,
+          "retries": 0,
+          "counts": {
+            "ok": 336,
+            "other": 141,
+            "r00": 3
+          },
+          "signals": {},
+          "kitchen_r00_pct": 2.08
+        },
+        {
+          "profile": "uniform",
+          "rate": 80,
+          "hold_seconds": 12,
+          "offered": 960,
+          "elapsed_seconds": 12.0,
+          "throughput": 79.98,
+          "p50_ms": 11.02,
+          "p95_ms": 56.68,
+          "p99_ms": 62.73,
+          "kitchen_p95_ms": 6.42,
+          "placement_p99_ms": 68.14,
+          "error_pct": 0.0,
+          "retries": 0,
+          "counts": {
+            "other": 273,
+            "ok": 672,
+            "r00": 15
+          },
+          "signals": {},
+          "kitchen_r00_pct": 5.21
+        },
+        {
+          "profile": "uniform",
+          "rate": 160,
+          "hold_seconds": 12,
+          "offered": 1920,
+          "elapsed_seconds": 12.04,
+          "throughput": 156.69,
+          "p50_ms": 13.55,
+          "p95_ms": 69.51,
+          "p99_ms": 90.66,
+          "kitchen_p95_ms": 11.64,
+          "placement_p99_ms": 140.6,
+          "error_pct": 0.0,
+          "retries": 0,
+          "counts": {
+            "other": 553,
+            "ok": 1311,
+            "r00": 23,
+            "no_eligible_order": 33
+          },
+          "signals": {},
+          "kitchen_r00_pct": 3.99
+        },
+        {
+          "profile": "uniform",
+          "rate": 320,
+          "hold_seconds": 12,
+          "offered": 3840,
+          "elapsed_seconds": 12.48,
+          "throughput": 220.45,
+          "p50_ms": 501.91,
+          "p95_ms": 840.8,
+          "p99_ms": 929.88,
+          "kitchen_p95_ms": 526.65,
+          "placement_p99_ms": 998.64,
+          "error_pct": 26.38,
+          "retries": 0,
+          "counts": {
+            "ok": 1922,
+            "other": 780,
+            "r00": 50,
+            "no_eligible_order": 75,
+            "client_queue_full": 1013
+          },
+          "signals": {},
+          "kitchen_r00_pct": 6.02
+        },
+        {
+          "profile": "skewed",
+          "rate": 40,
+          "hold_seconds": 12,
+          "offered": 480,
+          "elapsed_seconds": 12,
+          "throughput": 40.0,
+          "p50_ms": 11.12,
+          "p95_ms": 55.7,
+          "p99_ms": 60.73,
+          "kitchen_p95_ms": 6.82,
+          "placement_p99_ms": 64.96,
+          "error_pct": 0.0,
+          "retries": 0,
+          "counts": {
+            "ok": 336,
+            "r00": 104,
+            "other": 40
+          },
+          "signals": {},
+          "kitchen_r00_pct": 72.22
+        },
+        {
+          "profile": "skewed",
+          "rate": 80,
+          "hold_seconds": 12,
+          "offered": 960,
+          "elapsed_seconds": 12.01,
+          "throughput": 79.94,
+          "p50_ms": 11.1,
+          "p95_ms": 59.1,
+          "p99_ms": 65.99,
+          "kitchen_p95_ms": 7.11,
+          "placement_p99_ms": 79.08,
+          "error_pct": 0.0,
+          "retries": 0,
+          "counts": {
+            "r00": 211,
+            "ok": 672,
+            "other": 77
+          },
+          "signals": {},
+          "kitchen_r00_pct": 73.26
+        },
+        {
+          "profile": "skewed",
+          "rate": 160,
+          "hold_seconds": 12,
+          "offered": 1920,
+          "elapsed_seconds": 12.04,
+          "throughput": 156.69,
+          "p50_ms": 14.32,
+          "p95_ms": 71.68,
+          "p99_ms": 132.38,
+          "kitchen_p95_ms": 18.21,
+          "placement_p99_ms": 224.27,
+          "error_pct": 0.0,
+          "retries": 0,
+          "counts": {
+            "other": 168,
+            "r00": 408,
+            "ok": 1311,
+            "no_eligible_order": 33
+          },
+          "signals": {},
+          "kitchen_r00_pct": 70.83
+        },
+        {
+          "profile": "skewed",
+          "rate": 320,
+          "hold_seconds": 12,
+          "offered": 3840,
+          "elapsed_seconds": 12.54,
+          "throughput": 210.21,
+          "p50_ms": 528.23,
+          "p95_ms": 886.11,
+          "p99_ms": 989.32,
+          "kitchen_p95_ms": 570.8,
+          "placement_p99_ms": 1088.8,
+          "error_pct": 29.271,
+          "retries": 0,
+          "counts": {
+            "ok": 1823,
+            "other": 231,
+            "r00": 581,
+            "no_eligible_order": 81,
+            "client_queue_full": 1124
+          },
+          "signals": {},
+          "kitchen_r00_pct": 71.55
+        }
+      ],
+      "endpoint": "grpc://localhost:12136"
+    }
+  },
+  "comparison_runs": {
+    "dynamo_localhost": {
+      "timestamp_utc": "2026-11-26T18:35:12.674434+00:00",
+      "product": "dynamo",
+      "seed": {
+        "restaurants": 20,
+        "menu": 400,
+        "customers": 100,
+        "couriers": 30,
+        "delivered_orders": 80
+      },
+      "checks": {
+        "C1": {
+          "threads": 30,
+          "commits": 1,
+          "idempotent_responses": 29,
+          "refusals": 0,
+          "retries": 7
+        },
+        "C2": {
+          "partial_rows": 0,
+          "rollback_after_write_attempt": true,
+          "rejected": [
+            "menu_item_unavailable",
+            "order_id_reused",
+            "invalid_transition",
+            "stale_version",
+            "courier_required"
+          ],
+          "old_price": 500,
+          "new_price": 900
+        },
+        "C3": {
+          "winner": "k20",
+          "winners": 1,
+          "refusals": 29,
+          "retries": 29
+        },
+        "C4": {
+          "delivered_checked": 82,
+          "open_checked": 1,
+          "active_after_delivery": 0
+        },
+        "C5": {
+          "samples": 20,
+          "customer_first_misses": 0,
+          "kitchen_first_misses": 0,
+          "courier_first_misses": 0,
+          "max_customer_and_kitchen_observation_ms": 15.87,
+          "paginated_rows": 20
+        },
+        "C6": {
+          "winners": 1,
+          "refusals": 29,
+          "lines": 1,
+          "events": 1
+        },
+        "F1": {
+          "order_id": "timeout",
+          "business_effects": 1,
+          "lines": 2,
+          "initial_events": 1
+        },
+        "F2": {
+          "attempts": 3,
+          "retries": 2,
+          "error": "Throttling"
+        },
+        "F3": {
+          "confirmed_found": 106,
+          "seconds": 3.64,
+          "client_reused": true
+        }
+      },
+      "query_evidence": {
+        "production_paths": [
+          [
+            "query",
+            "GSI2",
+            20,
+            20,
+            {
+              "TableName": "FoodCourseTestad49d04988",
+              "CapacityUnits": 0.5,
+              "Table": {
+                "CapacityUnits": 0.0
+              },
+              "GlobalSecondaryIndexes": {
+                "GSI2": {
+                  "CapacityUnits": 0.5
+                }
+              }
+            }
+          ],
+          [
+            "query",
+            "GSI1",
+            20,
+            20,
+            {
+              "TableName": "FoodCourseTestad49d04988",
+              "CapacityUnits": 0.5,
+              "Table": {
+                "CapacityUnits": 0.0
+              },
+              "GlobalSecondaryIndexes": {
+                "GSI1": {
+                  "CapacityUnits": 0.5
+                }
+              }
+            }
+          ],
+          [
+            "details",
+            7,
+            [
+              {
+                "TableName": "FoodCourseTestad49d04988",
+                "CapacityUnits": 14.0
+              }
+            ]
+          ]
+        ],
+        "kitchen_scan_baseline": {
+          "returned": 23,
+          "evaluated": 1243,
+          "capacity": 33.0
+        }
+      },
+      "write_sample": [
+        {
+          "TableName": "FoodCourseTestad49d04988",
+          "CapacityUnits": 8.0,
+          "Table": {
+            "CapacityUnits": 4.0
+          },
+          "GlobalSecondaryIndexes": {
+            "GSI2": {
+              "CapacityUnits": 2.0
+            },
+            "GSI1": {
+              "CapacityUnits": 2.0
+            }
+          }
+        }
+      ],
+      "ramp": [
+        {
+          "profile": "uniform",
+          "rate": 40,
+          "hold_seconds": 12,
+          "offered": 480,
+          "elapsed_seconds": 12,
+          "throughput": 40.0,
+          "p50_ms": 7.41,
+          "p95_ms": 35.93,
+          "p99_ms": 2025.77,
+          "kitchen_p95_ms": 12.92,
+          "placement_p99_ms": 2075.35,
+          "error_pct": 0.0,
+          "retries": 0,
+          "counts": {
+            "ok": 336,
+            "other": 141,
+            "r00": 3
+          },
+          "signals": {},
+          "kitchen_r00_pct": 2.08
+        },
+        {
+          "profile": "uniform",
+          "rate": 80,
+          "hold_seconds": 12,
+          "offered": 960,
+          "elapsed_seconds": 12.01,
+          "throughput": 79.95,
+          "p50_ms": 9.01,
+          "p95_ms": 36.49,
+          "p99_ms": 54.05,
+          "kitchen_p95_ms": 16.9,
+          "placement_p99_ms": 97.36,
+          "error_pct": 0.0,
+          "retries": 0,
+          "counts": {
+            "other": 273,
+            "ok": 672,
+            "r00": 15
+          },
+          "signals": {},
+          "kitchen_r00_pct": 5.21
+        },
+        {
+          "profile": "uniform",
+          "rate": 160,
+          "hold_seconds": 12,
+          "offered": 1920,
+          "elapsed_seconds": 12.02,
+          "throughput": 157.05,
+          "p50_ms": 17.47,
+          "p95_ms": 74.89,
+          "p99_ms": 157.2,
+          "kitchen_p95_ms": 36.29,
+          "placement_p99_ms": 179.79,
+          "error_pct": 0.0,
+          "retries": 0,
+          "counts": {
+            "other": 553,
+            "ok": 1311,
+            "r00": 23,
+            "no_eligible_order": 33
+          },
+          "signals": {},
+          "kitchen_r00_pct": 3.99
+        },
+        {
+          "profile": "uniform",
+          "rate": 320,
+          "hold_seconds": 12,
+          "offered": 3840,
+          "elapsed_seconds": 12.52,
+          "throughput": 248.25,
+          "p50_ms": 441.77,
+          "p95_ms": 730.22,
+          "p99_ms": 822.91,
+          "kitchen_p95_ms": 489.27,
+          "placement_p99_ms": 881.9,
+          "error_pct": 17.318,
+          "retries": 0,
+          "counts": {
+            "ok": 2158,
+            "other": 899,
+            "r00": 50,
+            "no_eligible_order": 68,
+            "client_queue_full": 665
+          },
+          "signals": {},
+          "kitchen_r00_pct": 5.27
+        },
+        {
+          "profile": "skewed",
+          "rate": 40,
+          "hold_seconds": 12,
+          "offered": 480,
+          "elapsed_seconds": 12,
+          "throughput": 40.0,
+          "p50_ms": 6.16,
+          "p95_ms": 23.05,
+          "p99_ms": 32.05,
+          "kitchen_p95_ms": 8.01,
+          "placement_p99_ms": 43.56,
+          "error_pct": 0.0,
+          "retries": 0,
+          "counts": {
+            "ok": 336,
+            "r00": 104,
+            "other": 40
+          },
+          "signals": {},
+          "kitchen_r00_pct": 72.22
+        },
+        {
+          "profile": "skewed",
+          "rate": 80,
+          "hold_seconds": 12,
+          "offered": 960,
+          "elapsed_seconds": 12,
+          "throughput": 80.0,
+          "p50_ms": 6.3,
+          "p95_ms": 24.63,
+          "p99_ms": 35.12,
+          "kitchen_p95_ms": 11.87,
+          "placement_p99_ms": 49.07,
+          "error_pct": 0.0,
+          "retries": 0,
+          "counts": {
+            "r00": 211,
+            "ok": 672,
+            "other": 77
+          },
+          "signals": {},
+          "kitchen_r00_pct": 73.26
+        },
+        {
+          "profile": "skewed",
+          "rate": 160,
+          "hold_seconds": 12,
+          "offered": 1920,
+          "elapsed_seconds": 12.02,
+          "throughput": 156.97,
+          "p50_ms": 15.93,
+          "p95_ms": 67.37,
+          "p99_ms": 107.42,
+          "kitchen_p95_ms": 31.59,
+          "placement_p99_ms": 155.36,
+          "error_pct": 0.0,
+          "retries": 0,
+          "counts": {
+            "other": 168,
+            "r00": 408,
+            "ok": 1311,
+            "no_eligible_order": 33
+          },
+          "signals": {},
+          "kitchen_r00_pct": 70.83
+        },
+        {
+          "profile": "skewed",
+          "rate": 320,
+          "hold_seconds": 12,
+          "offered": 3840,
+          "elapsed_seconds": 12.49,
+          "throughput": 244.24,
+          "p50_ms": 449.94,
+          "p95_ms": 751.67,
+          "p99_ms": 905.61,
+          "kitchen_p95_ms": 539.11,
+          "placement_p99_ms": 1000.62,
+          "error_pct": 18.802,
+          "retries": 0,
+          "counts": {
+            "ok": 2112,
+            "other": 251,
+            "r00": 688,
+            "client_queue_full": 722,
+            "no_eligible_order": 67
+          },
+          "signals": {},
+          "kitchen_r00_pct": 73.27
+        }
+      ],
+      "endpoint": "http://localhost:18000"
+    }
+  }
+}
